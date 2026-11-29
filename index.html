@@ -7652,15 +7652,15 @@ render();
 initDB().then(()=>{});
 /* once records arrive, honour a #LL-xxxx deep link */
 const hashIs = h => (location.hash||"").toLowerCase()===h;
-const wantsTour = () => hashIs("#screens");
-/* #tour is the printed QR destination: play the one-minute story at once. #story stays paused as before. */
+const wantsTour = () => hashIs("#screens")||hashIs("#tour");
+/* #tour is the printed QR destination: it plays the role-by-role app tour, like #screens. #story opens the narrated story, paused. */
 const openStory = (autoplay) => {
   if(autoplay){ clearTimeout(ST.timer); ST.token++; try{ if(canSpeak()) speechSynthesis.cancel(); }catch(e){} }
   ST.i=0; ST.playing=!!autoplay; ST.ended=false; S.view="story"; render();
   if(autoplay) storyBeat(0);
 };
-window.addEventListener("hashchange",()=>{ if(!S.batteries.size) return; if(wantsTour()&&!TT.on) tourStart(); else if(hashIs("#tour")) openStory(true); else if(hashIs("#story")) openStory(false); });
-(function waitHash(){ if(S.dbState==="ready"&&S.batteries.size){ if(wantsTour()) return tourStart(); if(hashIs("#tour")) return openStory(true); if(hashIs("#story")) return openStory(false); if(S.pendingId&&S.user) takeHash(); else if(S.pendingId) render(); return; } if(S.dbState==="none"||S.dbState.startsWith("error")) return; setTimeout(waitHash,250); })();
+window.addEventListener("hashchange",()=>{ if(!S.batteries.size) return; if(wantsTour()&&!TT.on) tourStart(); else if(hashIs("#story")) openStory(false); });
+(function waitHash(){ if(S.dbState==="ready"&&S.batteries.size){ if(wantsTour()) return tourStart(); if(hashIs("#story")) return openStory(false); if(S.pendingId&&S.user) takeHash(); else if(S.pendingId) render(); return; } if(S.dbState==="none"||S.dbState.startsWith("error")) return; setTimeout(waitHash,250); })();
 </script>
 </body>
 </html>

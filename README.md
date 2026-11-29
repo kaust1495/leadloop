@@ -11,9 +11,11 @@ only; not production software.
 - **See how the app works (about a minute):** plays the app's own screens role by
   role: scrap vendor (home, pickup form, payouts), LeadLoop yard (weigh-in,
   dispatch), recycler (truckload, gate check, settlement) and the control room
-  (alerts, cash, monthly report). Also at `…/#screens`. It saves nothing.
+  (alerts, cash, monthly report). `…/#tour` (the QR in the deck) and
+  `…/#screens` both open it. It saves nothing.
 - **The story (about a minute):** eight narrated beats in English or Hindi, at
-  `…/#tour` (plays at once) or `…/#story` (paused). It saves nothing. The voice
+  `…/#story` (opens paused; press play), or *Watch the one-minute story* on the
+  home page. It saves nothing. The voice
   says "checkpoint one/two/three" rather than a bare "scan", spells out QR and
   UPI, and speaks one sentence at a time; it finishes in about 60 seconds.
 - **Try the workflow:** a pickup → weigh-in → dispatch → gate check →
