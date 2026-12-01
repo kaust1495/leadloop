@@ -34,6 +34,12 @@ pips, icons and words carry it too.
 
 All fonts are inside `index.html`, so nothing loads from the network.
 
+## Logo
+
+A loop arrow (amber) around a battery with a tick (cream on forest): one battery,
+checked and kept in the loop. Wordmark: Lora, "Lead" in cream and "Loop" in amber.
+Used in the header, the browser tab icon and the in-app phone mock-ups.
+
 ## Illustration
 
 - Line art for the three stations (`PLATE.pickup`, `PLATE.yard`, `PLATE.gate`)
@@ -72,7 +78,7 @@ least 44 px.
 | 11–12 | Buffer | Live demo if wanted: open `/#tour` on the laptop |
 | Q&A | Hands-on | Home → *Try it yourself, step by step*, or open a role |
 
-### The 45-second demo (`/#tour`)
+### The 40-second demo (`/#tour`)
 
 One battery (the first fresh sticker, normally LL-0021):
 
@@ -86,8 +92,9 @@ One battery (the first fresh sticker, normally LL-0021):
 8. Control room: alerts.
 9. End card: *Try it step by step* or ↺ replay.
 
-Measured: 43.6 s with a voice and 47.1 s captions-only (stand-in speech engine at
-about 14 characters a second; real voices vary). Controls: ‹ › step, ❚❚ pause,
+Measured: 39.8 s with a voice and 34.4 s captions-only (stand-in speech engine at
+about 14 characters a second, voice rate 1.08; real voices vary). Every caption is
+the sentence being spoken. Controls: ‹ › step, ❚❚ pause,
 🔊 voice, 1×/1.5×/2× speed, *Exit tour*. All tour data is held in memory and
 dropped on exit.
 
@@ -96,7 +103,7 @@ dropped on exit.
 | Link | Opens |
 |---|---|
 | `/` | Home |
-| `/#tour` | The 45-second tour (deck QR) |
+| `/#tour` | The 40-second tour (deck QR) |
 | `/#screens` | The same tour |
 | `/#story` | The one-minute narrated story, paused |
 | `/#explore` | *Why LeadLoop* |
@@ -118,7 +125,7 @@ pressed in. The tour never needs a reset.
 
 | Problem | Do this |
 |---|---|
-| No voice | Press *🔈 Tap for voice* in the bar, or carry on: the captions tell the whole story |
+| No voice | Tap anywhere once: browsers stay silent until the page is touched. The captions carry the whole story meanwhile |
 | Venue Wi-Fi down | Use the local copy (see Offline) |
 | Demo records look wrong after hands-on play | Reset demo data |
 | A juror's phone opens the home page instead of the tour | Tap *See how the app works* |

@@ -5,17 +5,19 @@ sticker per battery, three scans (scrap vendor pickup, LeadLoop yard weigh-in,
 recycler gate), the money at each step, and LeadLoop's control room. Dummy data
 only; not production software.
 
-- **The home page:** one screen. What LeadLoop is in two sentences, one main
-  button (*See how the app works*), the story, the hands-on demo and *Why
-  LeadLoop* as quieter links, and the three stations plus the control room.
-- **See how the app works (about 45 seconds):** one battery (the first fresh
+- **The home page:** what LeadLoop is in two sentences, one main button (*See
+  how the app works*), a 20-second game that moves one battery through the three
+  checkpoints (and catches a swapped battery at the gate; saves nothing), and a
+  row of roles to open.
+- **See how the app works (about 40 seconds):** one battery (the first fresh
   sticker, normally LL-0021) followed through every role: scrap vendor home and
   pickup, yard weigh-in and dispatch, recycler gate check and settlement, then
   the control room's custody trail and alerts. `…/#tour` (the QR in the deck)
   and `…/#screens` both open it. It runs on a throwaway copy of the records:
   nothing is saved and the hands-on demo's data is never touched. Voice is
-  optional (🔊 in the bar); a page opened straight from a QR code has had no tap
-  yet, so browsers hold the voice until you press *Tap for voice*.
+  on by default and every caption is the sentence being spoken. Browsers keep
+  a page silent until it has been touched once, so a page opened straight from
+  a QR code starts with captions and the first tap anywhere turns the voice on.
 - **Why LeadLoop (`…/#explore`):** six short chapters from the deck: the
   problem, the checkpoint, a follow-the-money calculator, the ±5% check, the
   roles, and the evidence, each figure tagged as research, our calculation,

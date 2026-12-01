@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LeadLoop Checkpoint</title>
 <meta name="description" content="A neutral chain-of-custody checkpoint for dead lead-acid batteries: one QR sticker, three scans, and the weight and payment evidence at every hand-off.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F3D2A'/%3E%3Crect x='9' y='12' width='16' height='11' rx='3' fill='%23E8A419'/%3E%3Crect x='13' y='7' width='4' height='4' rx='1' fill='%23E8A419'/%3E%3Crect x='19' y='7' width='4' height='4' rx='1' fill='%23E8A419'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F3D2A'/%3E%3Cpath d='M23.6 6.1A12 12 0 1 1 8.4 6.1' fill='none' stroke='%23E8A419' stroke-width='2.8' stroke-linecap='round'/%3E%3Cpath d='M19.4 3.4l4.4 2.6-2.7 4.3' fill='none' stroke='%23E8A419' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='9.6' y='12.6' width='12.8' height='10' rx='2.2' fill='%23F3F1E7'/%3E%3Crect x='11.4' y='10.4' width='2.8' height='2.6' rx='.7' fill='%23F3F1E7'/%3E%3Crect x='17.8' y='10.4' width='2.8' height='2.6' rx='.7' fill='%23F3F1E7'/%3E%3Cpath d='M12.9 17.7l2.2 2.2 4.4-4.4' fill='none' stroke='%230F3D2A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style id="fonts">
 /* Lora 700, latin: SIL Open Font License 1.1, Copyright 2011 The Lora Project Authors */
 @font-face{font-family:'Lora';font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -3352,19 +3352,84 @@ body.wide #app:has(.xs-head){max-width:1120px}
 .xs-ev li{margin-bottom:6px}
 .xs-ev small{display:block;font-size:12px;color:var(--muted)}
 .xs-ev .xs-tag{font-size:11.5px;padding:3px 9px}
+/* ---- logo ---- */
+.logo{gap:9px}
+.logo .logo-mark{width:30px;height:30px;flex:none}
+.logo-word{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.01em;line-height:1}
+.logo-word b{font-weight:700;color:var(--hivis)}
+@media (max-width:560px){.logo .logo-mark{width:26px;height:26px}.logo-word{font-size:20px}}
+/* ---- home: copy + game side by side on laptops, stacked on phones ---- */
+.cl-game{min-width:0}
+@media (min-width:701px){.landing.night .cl-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}}
+.lg{position:relative;padding:18px 18px 16px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);color:var(--chalk);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.lg-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.lg-top b{font-family:var(--serif);font-size:18px}
+.lg-score{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--hivis)}
+.lg.bad .lg-score{color:#FF9B8A}
+.lg-track{--n:4;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;padding-top:44px}
+.lg-rail{position:absolute;left:12.5%;right:12.5%;top:70px;height:4px;border-radius:2px;background:rgba(255,255,255,.18)}
+.lg-rail i{display:block;height:100%;width:calc(var(--pos)*33.333%);border-radius:2px;background:var(--hivis);transition:width .6s var(--ease)}
+.lg.bad .lg-rail i{background:linear-gradient(90deg,var(--hivis) 66%,#D2533F 66%)}
+.lg-tok{position:absolute;top:0;left:calc(12.5% + var(--pos)*25%);width:46px;margin-left:-23px;transition:left .6s var(--ease);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));z-index:2}
+.lg-tok svg{display:block;width:46px;height:auto}
+.lg[data-step="0"] .lg-tok{animation:lgBob 1.6s ease-in-out infinite}
+@keyframes lgBob{50%{transform:translateY(-4px)}}
+.lg-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:44px;padding:0 2px;background:none;border:0;font:inherit;color:var(--chalkDim);cursor:pointer;text-align:center}
+.lg-node[data-g="0"]{cursor:default}
+.lg-dot{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#0B2E1F;border:2px solid rgba(255,255,255,.22);transition:border-color .3s,background .3s,box-shadow .3s}
+.lg-dot svg{width:34px;height:34px}
+.lg-node b{font-size:14px;color:var(--chalk);margin-top:4px}
+.lg-node small{font-size:11.5px;line-height:1.2}
+.lg-node.next .lg-dot{border-color:var(--hivis);animation:lgPulse 1.6s ease-out infinite}
+@keyframes lgPulse{0%{box-shadow:0 0 0 0 rgba(232,164,25,.5)}100%{box-shadow:0 0 0 14px rgba(232,164,25,0)}}
+.lg-node.done .lg-dot{border-color:var(--hivis);background:#164E35}
+.lg-node.done .lg-dot:after{content:"✓";position:absolute;margin:-38px 0 0 38px;width:20px;height:20px;border-radius:50%;background:var(--hivis);color:#0F3D2A;font-size:12px;font-weight:800;display:grid;place-items:center}
+.lg-node.flag .lg-dot{border-color:#FF9B8A;background:#5A1F17}
+.lg-node.flag .lg-dot:after{content:"!";position:absolute;margin:-38px 0 0 38px;width:20px;height:20px;border-radius:50%;background:#D2533F;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.lg-node:hover .lg-dot{border-color:var(--hivis)}
+.lg-node:focus-visible{outline:2px solid var(--hivis);outline-offset:4px;border-radius:8px}
+.lg-msg{min-height:4.6em;margin:16px 0 12px;padding:12px 14px;border-radius:10px;background:rgba(0,0,0,.18);font-size:15px;line-height:1.5;color:#DCE5DD}
+.lg-msg b{color:#fff}
+.lg.won .lg-msg{background:rgba(232,164,25,.14);border:1px solid rgba(232,164,25,.4)}
+.lg.bad .lg-msg{background:rgba(210,83,63,.2);border:1px solid rgba(255,155,138,.45)}
+.lg-no{color:#FFC9BE;font-weight:600}
+.lg.shake{animation:lgShake .35s}
+@keyframes lgShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.lg-act{display:flex;flex-wrap:wrap;gap:8px}
+.lg-go,.lg-alt{min-height:48px;padding:0 18px;border-radius:10px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.lg-go{flex:1 1 auto;background:var(--chalk);color:var(--forest);border:0}
+.lg-go:hover{background:#fff}
+.lg-alt{background:transparent;color:var(--chalk);border:1.5px solid rgba(255,255,255,.45)}
+.lg-alt:hover{border-color:var(--hivis);color:var(--hivis)}
+.lg-fine{margin:10px 0 0;font-size:12px;color:var(--steel)}
+@media (max-width:420px){.lg{padding:14px 12px}.lg-dot{width:46px;height:46px}.lg-dot svg{width:28px;height:28px}.lg-node small{display:none}.lg-track{padding-top:40px}.lg-rail{top:62px}.lg-tok{width:40px;margin-left:-20px}.lg-tok svg{width:40px}.lg-msg{font-size:14px}}
+.landing.night .lg p{max-width:none}
+.landing.night .lg .lg-msg{font-size:15px;color:#DCE5DD;margin:16px 0 12px}
+.landing.night .lg .lg-fine{font-size:12px;line-height:1.45;color:var(--steel);margin:10px 0 0}
+@media (max-width:420px){.landing.night .lg .lg-msg{font-size:14px}}
+/* ---- role chips under the hero ---- */
+.land-roles{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+.land-roles>span{flex:1 0 100%;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+@media (min-width:900px){.land-roles>span{flex:0 0 auto;margin-right:6px}}
+.land-role{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);font:inherit;color:var(--chalk);cursor:pointer;transition:border-color .15s,background .15s}
+.land-role svg{width:30px;height:30px;flex:none}
+.land-role b{font-size:14.5px}
+.land-role small{font-family:var(--mono);font-size:11px;color:var(--steel)}
+.land-role:hover{border-color:var(--hivis);background:rgba(232,164,25,.1)}
+.land-role:focus-visible{outline:2px solid var(--hivis);outline-offset:3px}
 </style>
 </head>
 <body class="landing-on">
 <a class="skip" href="#app">Skip to content</a>
 <header class="top"><div class="in">
-  <button class="logo" id="logoBtn" aria-label="LeadLoop home"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="8" width="24" height="17" rx="4" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="7" y="4" width="5" height="4" rx="1" fill="#fff"/><rect x="18" y="4" width="5" height="4" rx="1" fill="#fff"/><path d="M9 17.5a6 6 0 0 1 10.5-3.5M21 15.5a6 6 0 0 1-10.5 3.5" fill="none" stroke="#e8a419" stroke-width="2.4" stroke-linecap="round"/></svg>LeadLoop</button>
+  <button class="logo" id="logoBtn" aria-label="LeadLoop home"><svg class="logo-mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M23.6 6.1A12 12 0 1 1 8.4 6.1" fill="none" stroke="#E8A419" stroke-width="2.8" stroke-linecap="round"/><path d="M19.4 3.4l4.4 2.6-2.7 4.3" fill="none" stroke="#E8A419" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="9.6" y="12.6" width="12.8" height="10" rx="2.2" fill="#F3F1E7"/><rect x="11.4" y="10.4" width="2.8" height="2.6" rx=".7" fill="#F3F1E7"/><rect x="17.8" y="10.4" width="2.8" height="2.6" rx=".7" fill="#F3F1E7"/><path d="M12.9 17.7l2.2 2.2 4.4-4.4" fill="none" stroke="#0F3D2A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo-word">Lead<b>Loop</b></span></button>
   <div class="hd-actions" id="hdActions"></div>
 </div></header>
 <main class="wrap" id="app" tabindex="-1"><section class="landing night"><div class="cl-in"><div class="cl-hero"><div class="cl-copy">
  <span class="eyebrow"><b></b>One QR sticker per battery</span>
  <h1>Every dead battery, <em>scanned three times</em></h1>
  <p class="land-what">LeadLoop tracks each dead e-rickshaw battery from the scrap vendor to a registered recycler. One QR sticker is scanned and weighed at three checkpoints, and every payment is recorded on the way.</p>
- <div class="land-cta"><button class="btn hv" id="startTour">▶ See how the app works</button><span class="land-meta">One battery through every role · about 45 s · voice optional · nothing saved</span></div>
+ <div class="land-cta"><button class="btn hv" id="startTour">▶ See how the app works</button><span class="land-meta">One battery through every role · about 40 s · with voice · nothing saved</span></div>
 </div></div></div></section></main>
 <input type="file" id="fileScan" accept="image/*" capture="environment" class="hidden">
 <input type="file" id="filePhoto" accept="image/*" capture="environment" class="hidden">
@@ -6094,7 +6159,7 @@ const ICON={
  shield:()=>svg("0 0 24 24",`<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="${C.leafSoft||'#e2efe6'}" stroke="${C.leaf}" stroke-width="1.8"/><path d="M8 12l3 3 5-6" stroke="${C.leaf}" stroke-width="2" fill="none" stroke-linecap="round"/>`),
  drop:()=>svg("0 0 24 24",`<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" fill="${C.saffron}"/>`),
  back:()=>svg("0 0 24 24",`<path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,'width="18" height="18"'),
- logo:()=>svg("0 0 30 30",`<rect x="3" y="8" width="24" height="17" rx="4" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="7" y="4" width="5" height="4" rx="1" fill="#fff"/><rect x="18" y="4" width="5" height="4" rx="1" fill="#fff"/><path d="M9 17.5a6 6 0 0 1 10.5-3.5M21 15.5a6 6 0 0 1-10.5 3.5" fill="none" stroke="${C.hivis}" stroke-width="2.4" stroke-linecap="round"/>`,'width="28" height="28"')
+ logo:()=>svg("0 0 32 32",`<path d="M23.6 6.1A12 12 0 1 1 8.4 6.1" fill="none" stroke="#E8A419" stroke-width="2.8" stroke-linecap="round"/><path d="M19.4 3.4l4.4 2.6-2.7 4.3" fill="none" stroke="#E8A419" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="9.6" y="12.6" width="12.8" height="10" rx="2.2" fill="#F3F1E7"/><rect x="11.4" y="10.4" width="2.8" height="2.6" rx=".7" fill="#F3F1E7"/><rect x="17.8" y="10.4" width="2.8" height="2.6" rx=".7" fill="#F3F1E7"/><path d="M12.9 17.7l2.2 2.2 4.4-4.4" fill="none" stroke="#0F3D2A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,'width="28" height="28"')
 };
 const ROLE_TINT={vendor:"#fbecd2",dealer:"#fbecd2",yard:"#e2efe6",recycler:"#e4edf7",admin:"#eceee9"};
 const roleIcon=r=>ICON[r]?ICON[r]():"";
@@ -6244,12 +6309,12 @@ window.addEventListener("hashchange",takeHash);
 
 /* ---------- guided demo ---------- */
 const DEMO = [
- {u:null,   t:()=>"See how one sticker covers the deck's ten steps with three scans.", btn:()=>"Open How it works", act:()=>go("how")},
- {u:"V-101",t:b=>`Scan 1. The scrap vendor tags fresh sticker ${b}, weighs the battery and records what the driver was paid.`, done:b=>b&&b.status!=="unused", act:()=>routeBattery(S.demo.id,{quiet:true})},
- {u:"Y-02", t:b=>`Scan 2. The yard re-weighs ${b}, checks it against pickup and pays the scrap vendor the same day.`, done:b=>b&&!!b.yardAt, act:()=>routeBattery(S.demo.id,{quiet:true})},
+ {u:null,   t:()=>"See how one sticker covers the deck's ten steps with three checkpoints.", btn:()=>"Open How it works", act:()=>go("how")},
+ {u:"V-101",t:b=>`Checkpoint 1. The scrap vendor tags fresh sticker ${b}, weighs the battery and records what the driver was paid.`, done:b=>b&&b.status!=="unused", act:()=>routeBattery(S.demo.id,{quiet:true})},
+ {u:"Y-02", t:b=>`Checkpoint 2. The yard re-weighs ${b}, checks it against pickup and pays the scrap vendor the same day.`, done:b=>b&&!!b.yardAt, act:()=>routeBattery(S.demo.id,{quiet:true})},
  {u:"V-101",t:()=>"The scrap vendor sees the payment, its UPI reference and any deduction in My payouts.", act:()=>go("payouts")},
  {u:"Y-02", t:b=>`The yard loads ${b} onto a truck. The truckload gets a manifest number.`, done:b=>b&&!!b.truckId, act:()=>go("dispatch")},
- {u:"R-302",t:b=>`Scan 3. The recycler opens the truckload and gate-checks ${b} against the yard weight.`, done:b=>b&&b.status==="closed", act:()=>{ const b=S.batteries.get(S.demo.id); b&&b.truckId?go("truck",b.truckId):routeBattery(S.demo.id,{quiet:true}); }},
+ {u:"R-302",t:b=>`Checkpoint 3. The recycler opens the truckload and gate-checks ${b} against the yard weight.`, done:b=>b&&b.status==="closed", act:()=>{ const b=S.batteries.get(S.demo.id); b&&b.truckId?go("truck",b.truckId):routeBattery(S.demo.id,{quiet:true}); }},
  {u:"R-302",t:()=>"The recycler gets a settlement statement: vendor payments plus ₹4/kg, due 10 days after the gate check.", act:()=>{ const b=S.batteries.get(S.demo.id), t=b&&S.trucks.get(b.truckId); t&&t.settlementId?go("settlement",t.settlementId):go("home"); }},
  {u:"A-01", t:()=>"LeadLoop's control room: alerts, cash advanced and repaid, partners, corrections and the monthly report.", act:()=>{ S.crTab="alerts"; go("admin"); }}
 ];
@@ -6260,12 +6325,13 @@ function demoStart(){
   if(!cur||cur.status==="closed"){ S.demo.id=freshIds()[0]||null; S.demo.step=0; }
   S.demo.on=true; saveDemo(); render();
 }
-function demoOff(){ S.demo.on=false; saveDemo(); render(); }
+function demoOff(){ S.demo.on=false; S.demo._said=-1; narrateStop(); saveDemo(); render(); }
 function demoGo(i){
   S.demo.step=Math.max(0,Math.min(DEMO.length-1,i)); saveDemo();
   const s=DEMO[S.demo.step];
   if(s.u && (!S.user||S.user.id!==s.u)){ S.user=userById(s.u); try{localStorage.setItem("ll_user",s.u);}catch(e){} }
   S.id=S.demo.id; S.form=null; s.act();
+  demoSay();
 }
 function renderDemo(){
   document.body.classList.toggle("demo-on",S.demo.on);
@@ -6278,11 +6344,12 @@ function renderDemo(){
   const label = s.btn ? s.btn() : `${who}${i===1||i===2||i===5?" and open "+id:""}`;
   el.innerHTML = `<div class="demobar" role="region" aria-label="Guided demo"><button class="x" id="dmX" aria-label="Close guided demo">Close ✕</button><div class="in">
     <div class="prog" aria-hidden="true">${DEMO.map((d,k)=>`<i class="${k<i||(d.done&&d.done(b))?"d":""} ${k===i?"c":""}"></i>`).join("")}</div>
-    <div class="stepn">Step ${i+1} of ${DEMO.length}${s.u?` · ${esc(ROLE_NAME[userById(s.u).role])} ${s.u}`:""}${isDone?`<span class="okk">${ICN.check.replace('viewBox','width="14" height="14" viewBox')} done</span>`:""}</div>
+    <div class="stepn">Step ${i+1} of ${DEMO.length}${s.u?` · ${esc(ROLE_NAME[userById(s.u).role])} ${s.u}`:""}${isDone?`<span class="okk">${ICN.check.replace('viewBox','width="14" height="14" viewBox')} done</span>`:""}${canSpeak()?`<button class="spd" id="dmV" aria-pressed="${TT.voice}">${TT.voice?"🔊 Voice on":"🔇 Voice off"}</button>`:""}</div>
     <div class="txt">${esc(s.t(id))}</div>
     <div class="ctl"><button class="nv" id="dmP" ${i===0?"disabled":""} aria-label="Previous step">‹</button><button class="go" id="dmGo">${isDone&&i<DEMO.length-1?"Next: step "+(i+2):esc(label)}</button><button class="nv" id="dmN" ${i===DEMO.length-1?"disabled":""} aria-label="Next step">›</button></div>
   </div></div>`;
   $("#dmX").onclick=demoOff;
+  if($("#dmV")) $("#dmV").onclick=()=>{ TT.voice=!TT.voice; try{localStorage.setItem("ll_tour_voice",TT.voice?"1":"0");}catch(e){} if(TT.voice){ S.demo._said=-1; demoSay(); } else narrateStop(); renderDemo(); };
   $("#dmP").onclick=()=>demoGo(i-1);
   $("#dmN").onclick=()=>demoGo(i+1);
   $("#dmGo").onclick=()=> isDone&&i<DEMO.length-1 ? demoGo(i+1) : demoGo(i);
@@ -6302,6 +6369,7 @@ function render(){
   document.body.classList.toggle("how-on", S.view==="how");
   document.documentElement.lang = ((S.view==="story"&&typeof ST!=="undefined"&&ST.lang==="hi")||S.lang==="hi") ? "hi" : "en";
   if(S.view!=="story" && typeof ST!=="undefined" && ST.playing) storyStop();
+  if(S.view!=="scan" && typeof SD!=="undefined" && SD.speaking){ SD.speaking=false; SD.said=-1; narrateStop(); }
   renderHeader(); renderDemo(); renderTour();
   if(S.timerInt && S.view!=="pickup"){ clearInterval(S.timerInt); S.timerInt=null; }
   const app=$("#app");
@@ -6326,23 +6394,67 @@ function foot(){ return `<div class="foot">${ICON.shield()}<span>LeadLoop is a n
 const backBtn = (txt) => `<button class="link" id="back">${ICON.back()}${esc(txt||"Back")}</button>`;
 function homeOf(){ return S.user&&S.user.role==="admin"?"admin":"home"; }
 
-/* ---------- login: one short screen that says what LeadLoop is, then the way in ---------- */
+/* ---------- login: what LeadLoop is, a 20-second game, and the way in ---------- */
+/* The game moves one battery through the three checkpoints using the app's own rules and
+   rates. It runs in the page only and writes nothing. */
+const LG = {step:0, swap:false, kg:{p:30.4, y:30.1, g:29.9, swapped:26.4}};
+const LG_NODES = [["Driver","E-rickshaw"],["Pickup","Scrap vendor"],["Yard","LeadLoop yard"],["Gate","Recycler"]];
+const lgBattery = `<svg viewBox="0 0 44 34" aria-hidden="true"><rect x="9" y="1.5" width="7" height="5" rx="1.4" fill="#F3F1E7"/><rect x="28" y="1.5" width="7" height="5" rx="1.4" fill="#C9693D"/><rect x="2" y="5.5" width="40" height="27" rx="5" fill="#F3F1E7"/><rect x="7" y="12" width="15" height="12" rx="2" fill="#E8A419"/><path d="M10 15h3v3h-3zM16 15h3v3h-3zM10 20h3v2h-3z" fill="#0F3D2A"/><path d="M28 15h9M28 19.5h6M28 24h8" stroke="#0F3D2A" stroke-width="2" stroke-linecap="round" opacity=".35"/></svg>`;
+function lgText(){
+  const K=LG.kg, pay=Math.round(RATE*K.y), fee=Math.round(FEE_PER_KG*K.g*100)/100, g=LG.swap?K.swapped:K.g, gp=(g-K.y)/K.y*100, bad=overTol(gp,thr());
+  return [
+    {msg:"A dead battery comes off an e-rickshaw. Move it to a licensed recycler without losing its trail: tap <b>Pickup</b>.", go:"Tap Pickup to tag it"},
+    {msg:`<b>Pickup</b> · QR sticker LL-0021 on · <b>${kg(K.p)}</b> on the scrap vendor's scale · driver paid <b>₹1,850</b> by UPI.`, go:"Next: weigh it in at the Yard"},
+    {msg:`<b>Yard</b> · <b>${kg(K.y)}</b>, ${((K.y-K.p)/K.p*100).toFixed(1)}% against pickup, inside ±${thr()}% · scrap vendor paid <b>${inr(pay)}</b> the same day.`, go:"Next: check it at the Gate"},
+    bad ? {msg:`<b>Caught at the gate.</b> ${kg(g)} against ${kg(K.y)} at the yard (${gp.toFixed(1)}%). The record is flagged and <b>${inr(RATE*(K.y-g))}</b> comes off the scrap vendor's next payout.`, go:"Play again", end:true, bad:true}
+        : {msg:`<b>Gate</b> · <b>${kg(g)}</b>, ${gp.toFixed(1)}% against the yard · record closed · recycler repays <b>${inr(pay)} + ${inr2(fee)}</b>. Traced end to end.`, go:"Play again", end:true}
+  ];
+}
+const LG_REFUSE = {2:"Not yet: the yard can't weigh in a battery that has no pickup record.", 3:"Not yet: the recycler's gate only takes batteries that came through a yard."};
+function lgRender(note){
+  const el=$("#lg"); if(!el) return;
+  const T=lgText()[LG.step], done=LG.step;
+  el.dataset.step=LG.step; el.classList.toggle("bad",!!T.bad); el.classList.toggle("won",!!T.end&&!T.bad);
+  el.style.setProperty("--pos",[0,1,2,3][LG.step]);
+  el.querySelectorAll(".lg-node").forEach((n,k)=>{ n.classList.toggle("done",k>0&&k<=done&&!(T.bad&&k===3)); n.classList.toggle("flag",!!T.bad&&k===3); n.classList.toggle("next",k===done+1); n.setAttribute("aria-label",`${LG_NODES[k][0]}${k<=done?(T.bad&&k===3?", flagged":", done"):k===done+1?", next":""}`); });
+  $("#lgScore").textContent = T.bad ? "Flagged at the gate" : `${Math.min(done,3)} / 3 checkpoints`;
+  $("#lgMsg").innerHTML = note ? `<span class="lg-no">${esc(note)}</span>` : T.msg;
+  $("#lgGo").textContent = T.go;
+  $("#lgAlt").hidden = !T.end || LG.swap;
+  $("#lgReal").hidden = !T.end;
+}
+function lgTap(k){
+  if(k===0) return;
+  const T=lgText()[LG.step];
+  if(T.end){ LG.step=0; LG.swap=false; return lgRender(); }
+  if(k!==LG.step+1){ const el=$("#lg"); if(el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); } return lgRender(k<=LG.step?`${LG_NODES[k][0]} is already done.`:LG_REFUSE[k]); }
+  LG.step=k; lgRender();
+}
+function lgHTML(){
+  return `<div class="lg" id="lg" data-step="0" style="--pos:0">
+   <div class="lg-top"><b>Play: get one battery to the recycler</b><span class="lg-score" id="lgScore">0 / 3 checkpoints</span></div>
+   <div class="lg-track"><span class="lg-rail"><i></i></span><span class="lg-tok" aria-hidden="true">${lgBattery}</span>
+    ${LG_NODES.map(([a,b],k)=>`<button class="lg-node${k===1?" next":""}" data-g="${k}" ${k===0?'tabindex="-1" aria-hidden="true"':""}><span class="lg-dot">${k===0?ICON.erick():k===1?ICON.vendor():k===2?ICON.yard():ICON.recycler()}</span><b>${a}</b><small>${b}</small></button>`).join("")}</div>
+   <p class="lg-msg" id="lgMsg" aria-live="polite"></p>
+   <div class="lg-act"><button class="lg-go" id="lgGo"></button><button class="lg-alt" id="lgAlt" hidden>Try a swapped battery</button><button class="lg-alt" id="lgReal" hidden>▶ See it in the real app</button></div>
+   <p class="lg-fine">A 20-second game on sample weights, using the app's own ±${thr()}% rule and rates. Nothing is saved.</p>
+  </div>`;
+}
 function viewLogin(app){
   /* background data updates re-render this view; keep the existing landing so it isn't redrawn under the visitor */
   const lk=S.pendingId||""; if(app.querySelector(".landing")&&app.dataset.lk===lk&&$("#startStory")) return; app.dataset.lk=lk;
+  const roles=[["V-101","Scrap vendor"],["D-201","Dealer"],["Y-01","LeadLoop yard"],["R-301","Recycler"],["A-01","Control room"]];
   app.innerHTML = `<section class="landing night"><div class="cl-in"><div class="cl-hero"><div class="cl-copy">
    <span class="eyebrow"><b></b>One QR sticker per battery</span>
    <h1>Every dead battery, <em>scanned three times</em></h1>
    <p class="land-what">LeadLoop tracks each dead e-rickshaw battery from the scrap vendor to a registered recycler. One QR sticker is scanned and weighed at three checkpoints, and every payment is recorded on the way.</p>
-   <div class="land-cta"><button class="btn hv" id="startTour">▶ See how the app works</button><span class="land-meta">One battery through every role · about 45 s · voice optional · nothing saved</span></div>
-   <div class="land-more"><button class="land-link" id="startStory">Watch the one-minute story (voice, English or हिंदी)</button><button class="land-link" id="startDemo">Try it yourself, step by step</button><button class="land-link" id="startExplore">Why LeadLoop: the problem, the money, the evidence</button></div>
+   <div class="land-cta"><button class="btn hv" id="startTour">▶ See how the app works</button><span class="land-meta">One battery through every role · about 40 s · with voice · nothing saved</span></div>
+   <div class="land-more"><button class="land-link" id="startStory">Watch the one-minute story</button><button class="land-link" id="startDemo">Try it yourself, step by step</button><button class="land-link" id="startExplore">Why LeadLoop</button></div>
    </div>
-   <div class="cl-stn">
-   <p class="land-pick">Or open a role</p>
-   ${stnRow(true)}
-   <button class="land-room" data-u="A-01">LeadLoop control room — alerts, payouts, reports →</button>
-   </div>
-  </div></div></section>
+   <div class="cl-game">${lgHTML()}</div>
+  </div>
+  <div class="land-roles" role="group" aria-label="Open a role"><span>Or open a role</span>${roles.map(([u,t])=>`<button class="land-role" data-u="${u}">${roleIcon(userById(u).role)}<b>${t}</b><small>${u}</small></button>`).join("")}</div>
+  </div></section>
   <div class="land-inner">
   ${S.pendingId?`<div class="banner info">You scanned ${sticker(S.pendingId,1)}. Pick a role above and it opens.</div>`:""}
   <div class="hidden" aria-hidden="true"><button id="seeScan" tabindex="-1">What a QR scan does</button><button id="seeCheat" tabindex="-1">What stops cheating</button></div>
@@ -6354,6 +6466,12 @@ function viewLogin(app){
   $("#startExplore").onclick=()=>go("explore");
   $("#seeScan").onclick=()=>{ SD.i=0; SD.paused=false; go("scan"); };
   $("#seeCheat").onclick=()=>go("cheat");
+  LG.step=0; LG.swap=false;
+  app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>lgTap(+b.dataset.g));
+  $("#lgGo").onclick=()=>{ const T=lgText()[LG.step]; if(T.end){ LG.step=0; LG.swap=false; return lgRender(); } lgTap(LG.step+1); };
+  $("#lgAlt").onclick=()=>{ LG.swap=true; LG.step=0; lgRender("Same run, but someone swaps the battery for a lighter one before the gate. Watch what happens."); };
+  $("#lgReal").onclick=tourStart;
+  lgRender();
   app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{
     S.user=userById(b.dataset.u); try{localStorage.setItem("ll_user",S.user.id);}catch(e){}
     if(S.pendingId){ const id=S.pendingId; S.pendingId=null; return routeBattery(id,{quiet:true}); }
@@ -7564,11 +7682,53 @@ function viewQRSheet(app){
   };
 }
 
+/* ---------- one voice for every guided mode (tour, step-by-step demo, scan walkthrough) ----------
+   Browsers keep a page silent until the visitor has touched it once; no page can override that.
+   So when the voice is refused, the first tap anywhere switches it on and replays the current step. */
+const NV={tok:0,armed:false,locked:false};
+function speakable(t){
+  return String(t).replace(/\bLL-(\d)(\d)(\d)(\d)\b/g,"L L $1 $2 $3 $4").replace(/\bScan (\d)\b/g,"Checkpoint $1").replace(/\bthree scans\b/gi,"three checkpoints")
+   .replace(/₹([\d,]+(?:\.\d+)?)\/kg/g,"$1 rupees a kilo").replace(/₹([\d,]+(?:\.\d+)?)/g,"$1 rupees").replace(/±\s?(\d+)%/g,"plus or minus $1 percent").replace(/(\d)%/g,"$1 percent")
+   .replace(/\bQR\b/g,"Q R").replace(/\bUPI\b/g,"U P I");
+}
+function voiceUnlockOnTap(){
+  if(NV.armed) return; NV.armed=true;
+  const evs=["pointerup","touchend","keydown"];
+  const go=()=>{ NV.armed=false; NV.locked=false; evs.forEach(e=>document.removeEventListener(e,go,true));
+    if(TT.on&&TT.voice&&TT.vBlocked){ TT.vBlocked=false; setTimeout(()=>tourGo(TT.i),0); return; }
+    if(S.demo.on&&TT.voice){ S.demo._said=-1; setTimeout(()=>demoSay(),0); return; }
+    if(S.view==="scan"&&TT.voice){ SD.said=-1; setTimeout(()=>render(),0); } };
+  evs.forEach(e=>document.addEventListener(e,go,true));
+}
+/* speaks text; onEnd runs when it finishes, or at once if there is no voice. Returns whether a voice was used. */
+function narrate(text,onEnd){
+  const tok=++NV.tok; tourHush();
+  const end=()=>{ if(onEnd) onEnd(); };
+  if(!TT.voice||!canSpeak()){ end(); return false; }
+  const v=pickVoice("en"); if(!v){ end(); return false; }
+  const said=speakable(text), parts=storySentences(said); let began=false, done=false;
+  const fin=()=>{ if(done||tok!==NV.tok) return; done=true; end(); };
+  parts.forEach((t,k)=>{ const u=new SpeechSynthesisUtterance(t); u.voice=v; u.lang=v.lang||"en-IN"; u.rate=1.05; u.pitch=1;
+    if(k===0) u.onstart=()=>{ began=true; };
+    if(k===parts.length-1) u.onend=fin;
+    u.onerror=()=>{ if(began) fin(); };
+    speechSynthesis.speak(u); });
+  setTimeout(()=>{ if(!began&&!done&&tok===NV.tok){ NV.locked=true; voiceUnlockOnTap(); fin(); } },1500);
+  setTimeout(fin, said.length*90+parts.length*400+1500);
+  return true;
+}
+function narrateStop(){ NV.tok++; tourHush(); }
+function demoSay(){
+  if(!S.demo.on) return;
+  const i=Math.max(0,Math.min(DEMO.length-1,S.demo.step|0));
+  if(S.demo._said===i) return; S.demo._said=i;
+  narrate(DEMO[i].t(S.demo.id||"a fresh sticker"));
+}
 /* ---------- the tour (#tour, the deck QR, and #screens): one battery through every role ----------
    It runs on a throwaway copy of the records. The battery's pickup, weigh-in, truck, gate check and
    settlement exist only in memory for the length of the tour and are dropped when it ends, so the
    jury sees one consistent battery and the hands-on demo's records are never touched. */
-const TOUR_MS = 5200;
+const TOUR_MS = 4300;
 const SPEEDS=[1,1.5,2];
 const firstWhere = (m,f) => [...m.values()].sort((a,c)=>(a.id||"").localeCompare(c.id||"")).find(f);
 function tourShow(u,view,prep){
@@ -7613,38 +7773,30 @@ function tourStage(n){
 }
 /* cap: what the bar shows; say: what the voice reads (no bare "scan", which engines blur into "scam") */
 const TOUR = [
- {role:"Scrap vendor", cap:()=>"The scrap vendor's phone. One big button reads a battery's QR sticker; below it, this month's payments.",
-  say:()=>"The scrap vendor's phone: one button reads the battery's Q R sticker.",
+ {role:"Scrap vendor", cap:()=>"The scrap vendor's phone: one button reads the battery's QR sticker.",
   run:()=>{ tourStage(0); tourShow("V-101","home"); }},
- {role:"Scrap vendor", cap:()=>`Checkpoint 1 · Pickup of ${TT.bid}: weight on the scale, two photos, and the driver's UPI payment.`,
-  say:()=>"Checkpoint one, pickup: its weight, two photos, and the driver's U P I payment.",
+ {role:"Scrap vendor", cap:()=>"Checkpoint 1, pickup: its weight, two photos, and the driver's UPI payment.",
   run:()=>{ tourStage(0); tourShow("V-101","pickup",()=>{ S.id=TT.bid; S.scanAt=Date.now()-52000; S.gpsResult=null;
     S.form={source:"e-rickshaw",brand:"major",vehicle:"DL1EA4455",died:"this_week",weight:String(TOUR_KG.pickup),photo:DEMO_PHOTO.battery,label:DEMO_PHOTO.labelFor(TT.bid),leaking:"no",paid:"1850",upi:"412398765432",sale:"2"}; }); }, focus:".slip"},
- {role:"LeadLoop yard", cap:()=>`Checkpoint 2 · Yard weigh-in: ${kg(TOUR_KG.yard)} against ${kg(TOUR_KG.pickup)} at pickup, inside ±5%, so the scrap vendor is paid ₹${RATE}/kg (${inr(TOUR_PAY)}) the same day.`,
-  say:()=>"Checkpoint two, the yard: weighed again, within five percent, so the vendor is paid the same day.",
+ {role:"LeadLoop yard", cap:()=>"Checkpoint 2, the yard: weighed again, within 5%, so the scrap vendor is paid ₹69 a kilo, the same day.",
   run:()=>{ tourStage(1); tourShow("Y-02","yard",()=>{ S.id=TT.bid; S.form={weight:String(TOUR_KG.yard),photo:DEMO_PHOTO.battery,condition:"Intact",upi:"412345678901"}; }); }, focus:"#diff"},
- {role:"LeadLoop yard", cap:()=>`Dispatch: ${TT.bid} goes onto the recycler's truck with the other batteries waiting at the yard, under one manifest number.`,
-  say:()=>"Then onto the recycler's truck, under one manifest.",
+ {role:"LeadLoop yard", cap:()=>"Then onto the recycler's truck, under one manifest.",
   run:()=>{ tourStage(2); tourShow("Y-02","dispatch"); }},
- {role:"Recycler", cap:()=>`Checkpoint 3 · Gate check of ${TT.bid}: ${kg(TOUR_KG.gate)} against ${kg(TOUR_KG.yard)} at the yard. A gap over ±5% would be flagged and come off the scrap vendor's next payout.`,
-  say:()=>"Checkpoint three, the recycler's gate: weighed one last time.",
+ {role:"Recycler", cap:()=>"Checkpoint 3, the recycler's gate: weighed one last time, within 5%.",
   run:()=>{ tourStage(3); tourShow("R-302","timeline",()=>{ S.id=TT.bid; S.ref="TL-TOUR-1"; S.form={weight:String(TOUR_KG.gate)}; }); }, focus:"#gdiff"},
- {role:"Recycler", cap:()=>`Settlement: the recycler repays the ${inr(TOUR_PAY)} paid to the scrap vendor, plus ₹${FEE_PER_KG}/kg (${inr2(TOUR_FEE)}), about ${REPAY_DAYS} days after the gate check.`,
-  say:()=>"The recycler repays that payment, plus four rupees a kilo.",
+ {role:"Recycler", cap:()=>"The recycler repays that payment, plus ₹4 a kilo, about 10 days later.",
   run:()=>{ tourStage(4); tourShow("R-302","settlement",()=>{ S.ref="ST-TOUR-1"; }); }},
- {role:"Control room", cap:()=>`Control room · The custody trail of ${TT.bid}: who, when, weight, photo and payment at every hand-off.`,
-  say:()=>"The control room sees the whole trail, hand-off by hand-off.",
+ {role:"Control room", cap:()=>"The control room sees the whole trail, hand-off by hand-off.",
   run:()=>{ tourStage(4); tourShow("A-01","timeline",()=>{ S.id=TT.bid; S.ref=null; }); }},
- {role:"Control room", cap:()=>"Control room · Alerts: weight gaps, batteries held over 10 or 90 days, and missed scans, each with an owner and a next step.",
-  say:()=>"And it flags whatever needs action.",
+ {role:"Control room", cap:()=>"And it flags whatever needs action.",
   run:()=>{ tourStage(4); S.crTab="alerts"; tourShow("A-01","admin"); }},
- {cap:()=>"That's one battery, end to end. Try it yourself step by step, or open any role from the home page.",
-  say:()=>"That's one battery, end to end.",
+ {cap:()=>"That's one battery, end to end. Try it yourself, or open any role.",
   ms:60000, run:()=>{ tourRestore(); S.view="login"; S.user=null; render(); }, end:true}
 ];
 const TT = {on:false,i:0,paused:false,timer:null,saved:null,speed:1,box:null,bid:null,tok:0,voice:true,vBlocked:false};
 try{ const v=parseFloat(localStorage.getItem("ll_speed")); if(SPEEDS.includes(v)) TT.speed=v; if(localStorage.getItem("ll_tour_voice")==="0") TT.voice=false; }catch(e){}
-const stepMs = st => (st.ms||Math.max(TOUR_MS, st.cap().length*48))/TT.speed;
+const stepMs = st => (st.ms||Math.max(TOUR_MS, st.cap().length*40))/TT.speed;
+const tourEst = st => (!st.end && TT.voice && !TT.vBlocked && canSpeak() && pickVoice("en")) ? Math.round(speakable(st.cap()).length/(14*1.08)*1000+350) : stepMs(st);
 const tourSpoken = t => t.replace(/\bLL-(\d)(\d)(\d)(\d)\b/g,"L L $1 $2 $3 $4");
 function tourHush(){ try{ if(canSpeak()) speechSynthesis.cancel(); }catch(e){} }
 function tourStart(){
@@ -7670,19 +7822,19 @@ function tourGo(i){
   if(TT.paused) return;
   const next=()=>{ if(tok!==TT.tok||TT.paused||!TT.on||st.end) return; tourGo(TT.i+1); };
   const base=stepMs(st);
-  const voice = TT.voice && !TT.vBlocked && canSpeak() && st.say ? pickVoice("en") : null;
+  const voice = TT.voice && !TT.vBlocked && canSpeak() ? pickVoice("en") : null;
   if(!voice){ if(!st.end) TT.timer=setTimeout(next, base); return; }
-  const said=tourSpoken(storySpoken(st.say(),"en")), parts=storySentences(said);
+  const said=speakable(st.cap()), parts=storySentences(said);
   let began=false, done=false;
-  const fin=()=>{ if(done||tok!==TT.tok) return; done=true; clearTimeout(TT.timer); TT.timer=setTimeout(next, 650); };
-  parts.forEach((t,k)=>{ const u=new SpeechSynthesisUtterance(t); u.voice=voice; u.lang=voice.lang||"en-IN"; u.rate=0.95; u.pitch=1;
+  const fin=()=>{ if(done||tok!==TT.tok) return; done=true; clearTimeout(TT.timer); TT.timer=setTimeout(next, 350); };
+  parts.forEach((t,k)=>{ const u=new SpeechSynthesisUtterance(t); u.voice=voice; u.lang=voice.lang||"en-IN"; u.rate=1.08; u.pitch=1;
     if(k===0) u.onstart=()=>{ began=true; };
     if(k===parts.length-1) u.onend=fin;
     u.onerror=()=>{ if(began) fin(); };
     speechSynthesis.speak(u); });
   /* a page opened from a QR code has had no tap yet, and browsers refuse speech until one:
      carry on with captions and offer the voice in the bar */
-  setTimeout(()=>{ if(!began&&!done&&tok===TT.tok){ done=true; tourHush(); TT.vBlocked=true; renderTour(true); if(!st.end) TT.timer=setTimeout(next, Math.max(800, base-1500)); } },1500);
+  setTimeout(()=>{ if(!began&&!done&&tok===TT.tok){ done=true; tourHush(); TT.vBlocked=true; voiceUnlockOnTap(); renderTour(true); if(!st.end) TT.timer=setTimeout(next, Math.max(800, base-1500)); } },1500);
   TT.timer=setTimeout(fin, Math.max(base, said.length*95+parts.length*400));
 }
 function renderTour(force){
@@ -7690,8 +7842,8 @@ function renderTour(force){
   const el=$("#tourRoot");
   if(!TT.on){ el.innerHTML=""; el.dataset.k=""; return; }
   const k=TT.i+"|"+TT.paused+"|"+TT.voice+"|"+TT.vBlocked; if(!force && el.dataset.k===k && el.firstChild) return; el.dataset.k=k;
-  const st=TOUR[TT.i], ms=stepMs(st);
-  const vLabel = !canSpeak() ? "" : TT.vBlocked&&TT.voice ? "🔈 Tap for voice" : TT.voice ? "🔊 Voice on" : "🔇 Voice off";
+  const st=TOUR[TT.i], ms=tourEst(st);
+  const vLabel = !canSpeak() ? "" : TT.vBlocked&&TT.voice ? "🔈 Tap anywhere for voice" : TT.voice ? "🔊 Voice on" : "🔇 Voice off";
   el.innerHTML=`<div class="demobar tourbar" role="region" aria-label="App tour"><button class="x" id="tX">Exit tour ✕</button><div class="in">
     <div class="prog" aria-hidden="true">${TOUR.map((_,k)=>`<i class="${k<TT.i?"d":""}">${k===TT.i&&!TT.paused&&!st.end?`<b style="animation-duration:${ms}ms"></b>`:k===TT.i?`<b style="width:100%;animation:none"></b>`:""}</i>`).join("")}</div>
     <div class="stepn">One battery, every role · ${st.role?esc(st.role)+" · ":""}${TT.i+1} of ${TOUR.length} · tour data, nothing is saved ${vLabel?`<button class="spd" id="tVoice" aria-pressed="${TT.voice&&!TT.vBlocked}">${vLabel}</button>`:""}<button class="spd" id="tSpd" title="Change speed">${TT.speed}×</button></div>
@@ -7732,12 +7884,14 @@ function openDemoChooser(){
 }
 
 /* ---------- "What happens when you scan": animated walkthrough + live on-screen QR ---------- */
+/* what the scan walkthrough says: no bare "scan", which speech engines blur into "scam" */
+const SD_SAY = null; /* the walkthrough speaks exactly what it shows: title, then text */
 const SCAN_STEPS = [
- {t:"The sticker", d:"Every battery gets one QR sticker at pickup. It holds this app's address plus the battery's ID, and is never reused."},
- {t:"Point a phone camera", d:"Any phone camera reads it; no special app. The phone opens LeadLoop straight at that battery."},
-     {t:"The app knows who is scanning", d:"The role you picked decides what opens: a scrap vendor gets the pickup form, the yard gets weigh-in, the recycler gets the gate check."},
- {t:"One scan, one record", d:"Saving adds who, when, where, weight, photo and payment to the battery's custody trail. A used sticker can't start a second pickup."},
- {t:"Three scans, one trail", d:"The same sticker is scanned again at the yard (±5% vs pickup) and at the recycler's gate (±5% vs yard)."}
+ {t:"The sticker", d:"Every battery gets one QR sticker at pickup. It holds this app's address and the battery's ID, and is never reused."},
+ {t:"Point a phone camera", d:"Any phone camera reads it, with no special app. The phone opens LeadLoop straight at that battery."},
+ {t:"The app knows who is reading it", d:"A scrap vendor gets the pickup form, the yard gets the weigh-in, and the recycler gets the gate check."},
+ {t:"One reading, one record", d:"Saving adds who, when, where, weight, photo and payment to the battery's trail. A used sticker can't start a second pickup."},
+ {t:"Three checkpoints, one trail", d:"The same sticker is read again at the yard, and at the recycler's gate, each time within ±5%."}
 ];
 const SD = {i:0, timer:null, paused:false};
 function scanPhone(i,id){
@@ -7770,10 +7924,12 @@ function viewScanDemo(app){
   </div>`;
   $("#back").onclick=()=>go(S.user?homeOf():"login");
   app.querySelectorAll("[data-sd]").forEach(b=>b.onclick=()=>{ SD.i=+b.dataset.sd; SD.paused=true; render(); });
-  $("#sdPause").onclick=()=>{ SD.paused=!SD.paused; render(); };
+  $("#sdPause").onclick=()=>{ SD.paused=!SD.paused; if(SD.paused){ SD.speaking=false; narrateStop(); } else SD.said=-1; render(); };
   $("#sdNext").onclick=()=>{ SD.i=(SD.i+1)%SCAN_STEPS.length; render(); };
   $("#sdTry").onclick=()=>{ S.user=userById("V-101"); try{localStorage.setItem("ll_user","V-101");}catch(e){} startGPS(); S.scanAt=Date.now(); routeBattery(fresh); };
-  if(!SD.paused) SD.timer=setTimeout(()=>{ if(S.view==="scan"){ SD.i=(SD.i+1)%SCAN_STEPS.length; render(); } },TT.on?2300/TT.speed:3200);
+  if(SD.said!==SD.i&&!TT.on){ SD.said=SD.i; const k=SD.i;
+    SD.speaking=narrate(SCAN_STEPS[k].t+". "+SCAN_STEPS[k].d,()=>{ if(SD.said!==k) return; SD.speaking=false; if(S.view==="scan"&&!SD.paused){ SD.timer=setTimeout(()=>{ if(S.view==="scan"&&!SD.paused&&SD.said===k){ SD.i=(SD.i+1)%SCAN_STEPS.length; render(); } },500); } }); }
+  if(!SD.paused&&!SD.speaking) SD.timer=setTimeout(()=>{ if(S.view==="scan"){ SD.i=(SD.i+1)%SCAN_STEPS.length; render(); } },TT.on?2300/TT.speed:3200);
 }
 
 /* ---------- The one-minute story: one screen, 8 beats, optional narration (EN / हिंदी) ---------- */
@@ -7845,11 +8001,11 @@ function storyBeat(i){
   storyGuard();
   const b=BEATS[ST.i], txt=b[ST.lang], started=Date.now();
   const left=Math.max(700,ST.deadline-started), cap=Math.max(650,left/Math.max(1,BEATS.length-ST.i)-420);
-  const minMs=Math.min(ST.lang==="hi"?3400:3000, cap);
+  const minMs=Math.min(ST.lang==="hi"?2900:2500, cap);
   const next=()=>{ if(!ST.playing) return; if(Date.now()>=ST.deadline-150) return storyFinish();
     /* a breath between beats: at 1.5x speech the next line landed before the
        last word was understood */
-    const wait=Math.max(400,Math.min(cap,Math.max(0,minMs-(Date.now()-started))+800));
+    const wait=Math.max(300,Math.min(cap,Math.max(0,minMs-(Date.now()-started))+450));
     ST.timer=setTimeout(()=>{ if(!ST.playing) return; if(ST.i<BEATS.length-1) storyBeat(ST.i+1); else storyFinish(); },wait); };
   const voice = ST.sound && canSpeak() && !ST.voiceBlocked ? pickVoice(ST.lang) : null;
   const note=$("#stNote");
@@ -7860,7 +8016,7 @@ function storyBeat(i){
       const fin=()=>{ if(done||token!==ST.token) return; done=true; clearTimeout(watch); next(); };
       const watch=setTimeout(()=>{ if(!done&&!began&&token===ST.token){ ST.voiceBlocked=true; storyVoicePrompt(); } },1400);
       parts.forEach((part,k)=>{ const u=new SpeechSynthesisUtterance(part); u.voice=voice; u.lang=voice.lang||(ST.lang==="hi"?"hi-IN":"en-IN");
-        u.rate=ST.lang==="hi"?0.9:0.92; u.pitch=1; u.volume=1;
+        u.rate=ST.lang==="hi"?0.98:1.02; u.pitch=1; u.volume=1;
         if(k===0){ u.onstart=()=>{ began=true; clearTimeout(watch); }; u.onerror=()=>{ if(!began&&token===ST.token){ ST.voiceBlocked=true; storyVoicePrompt(); } fin(); }; }
         if(k===parts.length-1){ u.onend=fin; if(k>0) u.onerror=fin; }
         speechSynthesis.speak(u); });
