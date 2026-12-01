@@ -164,3 +164,18 @@ Three follow-ups from the ranked list landed after the audit, all inside
 
 The CSP is now origin-free apart from `'self'` and `data:`/`blob:` for images
 and fonts; `'unsafe-inline'` stays for the inline scripts, as above.
+
+## Round 3 — tour, explainer, tolerance
+
+- **The ±5% check could flag an exact 5% gap.** `(31.92 − 30.4) / 30.4 × 100`
+  evaluates to `5.000000000000011`, so a battery exactly 5% off was flagged at
+  the yard while other exact-5% pairs passed. All comparisons now go through
+  `overTol()`, which rounds away float noise first.
+- **The gate used a different rule from the yard.** `saveGate()` rounded the gap
+  to one decimal before comparing, so 5.04% passed at the gate and was flagged
+  at the yard. Both now compare the unrounded gap; the stored `diffPct` is still
+  rounded to one decimal for display.
+- **#tour did what the deck says.** The deck's QR promises a "45-second tour of
+  the app, with voice". The tour now follows one battery through every role on
+  an in-memory copy of the records (measured: 43.6 s with a voice, 47.1 s
+  captions-only) and restores the real records on exit.

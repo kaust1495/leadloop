@@ -6,18 +6,24 @@ recycler gate), the money at each step, and LeadLoop's control room. Dummy data
 only; not production software.
 
 - **The home page:** one screen. What LeadLoop is in two sentences, one main
-  button (*See how the app works*), the story and the hands-on demo as quieter
-  links, and the three stations plus the control room to open any role.
-- **See how the app works (about a minute):** plays the app's own screens role by
-  role: scrap vendor (home, pickup form, payouts), LeadLoop yard (weigh-in,
-  dispatch), recycler (truckload, gate check, settlement) and the control room
-  (alerts, cash, monthly report). `…/#tour` (the QR in the deck) and
-  `…/#screens` both open it. It saves nothing.
+  button (*See how the app works*), the story, the hands-on demo and *Why
+  LeadLoop* as quieter links, and the three stations plus the control room.
+- **See how the app works (about 45 seconds):** one battery (the first fresh
+  sticker, normally LL-0021) followed through every role: scrap vendor home and
+  pickup, yard weigh-in and dispatch, recycler gate check and settlement, then
+  the control room's custody trail and alerts. `…/#tour` (the QR in the deck)
+  and `…/#screens` both open it. It runs on a throwaway copy of the records:
+  nothing is saved and the hands-on demo's data is never touched. Voice is
+  optional (🔊 in the bar); a page opened straight from a QR code has had no tap
+  yet, so browsers hold the voice until you press *Tap for voice*.
+- **Why LeadLoop (`…/#explore`):** six short chapters from the deck: the
+  problem, the checkpoint, a follow-the-money calculator, the ±5% check, the
+  roles, and the evidence, each figure tagged as research, our calculation,
+  model, pilot target, projection, built, or not built yet.
 - **The story (about a minute):** eight narrated beats in English or Hindi, at
   `…/#story` (opens paused; press play), or *Watch the one-minute story* on the
-  home page. It saves nothing. The voice
-  says "checkpoint one/two/three" rather than a bare "scan", spells out QR and
-  UPI, and speaks one sentence at a time; it finishes in about 60 seconds.
+  home page. It saves nothing. The voice says "checkpoint one/two/three" rather
+  than a bare "scan", spells out QR and UPI, and speaks one sentence at a time.
 - **Try the workflow:** a pickup → weigh-in → dispatch → gate check →
   settlement on a fresh sticker, switching role with one tap. This creates
   demonstration records in this browser; they are not verified production
@@ -37,6 +43,7 @@ only; not production software.
 | Path | What it is |
 |---|---|
 | `index.html` | The whole app: one self-contained page (HTML, CSS, JS, embedded fonts, QR libraries and inline demo data). Edit this. |
+| `DESIGN.md` | Design system and the jury runbook: palette, type, motion, demo sequence, contingencies. |
 | `vercel.json` | Static hosting settings: no build step, `no-cache`, and the security headers. |
 | `AUDIT.md` | The independent audit, red-team findings and the phases that fixed them. |
 
