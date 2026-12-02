@@ -76,7 +76,7 @@ least 44 px.
 | 0–2 | Film | Separate video file (not embedded in the site) |
 | 2–11 | Deck | Last slide shows the QR to `/#tour` |
 | 11–12 | Buffer | Live demo if wanted: open `/#tour` on the laptop |
-| Q&A | Hands-on | Home → *Try it yourself, step by step*, or open a role |
+| Q&A | Hands-on | Home → *Try it yourself* (`/#try`): any role or screen in one tap |
 
 ### The 40-second demo (`/#tour`)
 

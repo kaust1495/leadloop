@@ -26,10 +26,19 @@ only; not production software.
   `…/#story` (opens paused; press play), or *Watch the one-minute story* on the
   home page. It saves nothing. The voice says "checkpoint one/two/three" rather
   than a bare "scan", spells out QR and UPI, and speaks one sentence at a time.
-- **Try the workflow:** a pickup → weigh-in → dispatch → gate check →
-  settlement on a fresh sticker, switching role with one tap. This creates
-  demonstration records in this browser; they are not verified production
-  transactions.
+- **Try it yourself (`…/#try`):** a free-roam screen, with no guide bar and no
+  fixed order. Every role and screen is one button: scrap vendor (log a pickup,
+  payouts, home), dealer (tag a take-back), yard (weigh in, dispatch), recycler
+  (gate-check, settlement), the control room's seven screens, and four example
+  battery trails (fresh, in progress, flagged, closed). Each signs in as that role
+  and opens a real screen on sample data; what you save stays in this browser, and
+  *Reset sample data* puts it back. A *Guided steps* link keeps the old step-by-step
+  bar for anyone who wants to be led. These are demonstration records, not
+  verified production transactions.
+- **Sample data stays current:** the sample records were written in November 2026.
+  Each browser's starting copy is moved forward so the newest sample event is a
+  few hours old, and a copy nobody has written to is refreshed after 12 hours.
+  Tiles read "last 7 / 30 days" so none fall to zero.
 - **What stops cheating:** Demo menu → *What stops cheating*, or control room →
   Demo → *What stops cheating*. Twelve attacks, the counter for each, and what
   the design does not stop.

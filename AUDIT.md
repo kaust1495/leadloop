@@ -179,3 +179,10 @@ and fonts; `'unsafe-inline'` stays for the inline scripts, as above.
   the app, with voice". The tour now follows one battery through every role on
   an in-memory copy of the records (measured: 43.6 s with a voice, 47.1 s
   captions-only) and restores the real records on exit.
+- **Yard, recycler and control-room screens showed little or no data.** The
+  sample records are dated November 2026, so "today" and "this month" figures
+  read zero and every battery kept ageing (the control room reported 16 alerts and
+  a 26-day-old battery). The starting copy is now shifted to today, a stale
+  untouched copy refreshes itself, and the tiles use rolling 7/30-day windows.
+- **A fresh sticker's custody trail was an empty frame.** It now says it is a
+  fresh sticker and offers: log its pickup, see a finished trail, watch the tour.
