@@ -9,7 +9,7 @@ only; not production software.
   how the app works*), a 20-second game that moves one battery through the three
   checkpoints (and catches a swapped battery at the gate; saves nothing), and a
   row of roles to open.
-- **See how the app works (about 40 seconds):** one battery (the first fresh
+- **See how the app works (about 30 seconds):** one battery (the first fresh
   sticker, normally LL-0021) followed through every role: scrap vendor home and
   pickup, yard weigh-in and dispatch, recycler gate check and settlement, then
   the control room's custody trail and alerts. `…/#tour` (the QR in the deck)
@@ -32,8 +32,9 @@ only; not production software.
   (gate-check, settlement), the control room's seven screens, and four example
   battery trails (fresh, in progress, flagged, closed). Each signs in as that role
   and opens a real screen on sample data; what you save stays in this browser, and
-  *Reset sample data* puts it back. A *Guided steps* link keeps the old step-by-step
-  bar for anyone who wants to be led. These are demonstration records, not
+  *Reset sample data* puts it back. There is no guide bar here: the tour is the
+  only screen with a bottom bar, and it ends the moment you press the logo, *How
+  it works* or *Demo*. These are demonstration records, not
   verified production transactions.
 - **Sample data stays current:** the sample records were written in November 2026.
   Each browser's starting copy is moved forward so the newest sample event is a

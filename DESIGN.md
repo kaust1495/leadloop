@@ -78,7 +78,7 @@ least 44 px.
 | 11–12 | Buffer | Live demo if wanted: open `/#tour` on the laptop |
 | Q&A | Hands-on | Home → *Try it yourself* (`/#try`): any role or screen in one tap |
 
-### The 40-second demo (`/#tour`)
+### The 30-second demo (`/#tour`)
 
 One battery (the first fresh sticker, normally LL-0021):
 
@@ -92,8 +92,8 @@ One battery (the first fresh sticker, normally LL-0021):
 8. Control room: alerts.
 9. End card: *Try it step by step* or ↺ replay.
 
-Measured: 39.8 s with a voice and 34.4 s captions-only (stand-in speech engine at
-about 14 characters a second, voice rate 1.08; real voices vary). Every caption is
+Measured: 35.1 s with a voice and 26.4 s captions-only (stand-in speech engine at
+about 14 characters a second, voice rate 1.2; real voices vary). Every caption is
 the sentence being spoken. Controls: ‹ › step, ❚❚ pause,
 🔊 voice, 1×/1.5×/2× speed, *Exit tour*. All tour data is held in memory and
 dropped on exit.
@@ -103,7 +103,7 @@ dropped on exit.
 | Link | Opens |
 |---|---|
 | `/` | Home |
-| `/#tour` | The 40-second tour (deck QR) |
+| `/#tour` | The 30-second tour (deck QR) |
 | `/#screens` | The same tour |
 | `/#story` | The one-minute narrated story, paused |
 | `/#explore` | *Why LeadLoop* |

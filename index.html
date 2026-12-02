@@ -3459,7 +3459,7 @@ body.wide #app:has(.xs-head){max-width:1120px}
  <span class="eyebrow"><b></b>One QR sticker per battery</span>
  <h1>Every dead battery, <em>scanned three times</em></h1>
  <p class="land-what">LeadLoop tracks each dead e-rickshaw battery from the scrap vendor to a registered recycler. One QR sticker is scanned and weighed at three checkpoints, and every payment is recorded on the way.</p>
- <div class="land-cta"><button class="btn hv" id="startTour">▶ See how the app works</button><span class="land-meta">One battery through every role · about 40 s · with voice · nothing saved</span></div>
+ <div class="land-cta"><button class="btn hv" id="startTour">▶ See how the app works</button><span class="land-meta">One battery through every role · about 30 s · with voice · nothing saved</span></div>
 </div></div></div></section></main>
 <input type="file" id="fileScan" accept="image/*" capture="environment" class="hidden">
 <input type="file" id="filePhoto" accept="image/*" capture="environment" class="hidden">
@@ -6388,10 +6388,11 @@ function demoGo(i){
   const s=DEMO[S.demo.step];
   if(s.u && (!S.user||S.user.id!==s.u)){ S.user=userById(s.u); try{localStorage.setItem("ll_user",s.u);}catch(e){} }
   S.id=S.demo.id; S.form=null; s.act();
-  demoSay();
 }
 function renderDemo(){
-  document.body.classList.toggle("demo-on",S.demo.on);
+  /* the step-by-step bar is retired: the tour is the only guided bar. A saved "on" from an older visit is cleared. */
+  if(S.demo.on){ S.demo.on=false; saveDemo(); }
+  document.body.classList.toggle("demo-on",false);
   const el=$("#demoRoot");
   if(!S.demo.on){ el.innerHTML=""; return; }
   if(!S.demo.id && S.batteries.size){ S.demo.id=freshIds()[0]||null; saveDemo(); }
@@ -6401,14 +6402,13 @@ function renderDemo(){
   const label = s.btn ? s.btn() : `${who}${i===1||i===2||i===5?" and open "+id:""}`;
   el.innerHTML = `<div class="demobar" role="region" aria-label="Guided demo"><button class="x" id="dmX" aria-label="Close guided demo">Close ✕</button><div class="in">
     <div class="prog" aria-hidden="true">${DEMO.map((d,k)=>`<i class="${k<i||(d.done&&d.done(b))?"d":""} ${k===i?"c":""}"></i>`).join("")}</div>
-    <div class="stepn">Step ${i+1} of ${DEMO.length}${s.u?` · ${esc(ROLE_NAME[userById(s.u).role])} ${s.u}`:""}${isDone?`<span class="okk">${ICN.check.replace('viewBox','width="14" height="14" viewBox')} done</span>`:""}${canSpeak()?`<button class="spd" id="dmV" aria-pressed="${TT.voice}">${TT.voice?"🔊 Voice on":"🔇 Voice off"}</button>`:""}</div>
+    <div class="stepn">Step ${i+1} of ${DEMO.length}${s.u?` · ${esc(ROLE_NAME[userById(s.u).role])} ${s.u}`:""}${isDone?`<span class="okk">${ICN.check.replace('viewBox','width="14" height="14" viewBox')} done</span>`:""}</div>
     <div class="txt">${esc(s.t(id))}</div>
-    <div class="ctl"><button class="nv" id="dmP" ${i===0?"disabled":""} aria-label="Previous step">‹</button><button class="go" id="dmGo">${isDone&&i<DEMO.length-1?"Next: step "+(i+2):esc(label)}</button><button class="nv" id="dmN" ${i===DEMO.length-1?"disabled":""} aria-label="Next step">›</button></div>
+    <div class="ctl"><button class="nv" id="dmP" ${i===0?"disabled":""} aria-label="Previous step">‹</button><button class="go" id="dmGo">${isDone&&i<DEMO.length-1?"Next: step "+(i+2):esc(label)}</button><button class="nv" id="dmN" aria-label="${i===DEMO.length-1?"Back to the first step":"Next step"}">${i===DEMO.length-1?"↺":"›"}</button></div>
   </div></div>`;
   $("#dmX").onclick=demoOff;
-  if($("#dmV")) $("#dmV").onclick=()=>{ TT.voice=!TT.voice; try{localStorage.setItem("ll_tour_voice",TT.voice?"1":"0");}catch(e){} if(TT.voice){ S.demo._said=-1; demoSay(); } else narrateStop(); renderDemo(); };
   $("#dmP").onclick=()=>demoGo(i-1);
-  $("#dmN").onclick=()=>demoGo(i+1);
+  $("#dmN").onclick=()=>demoGo(i===DEMO.length-1?0:i+1);
   $("#dmGo").onclick=()=> isDone&&i<DEMO.length-1 ? demoGo(i+1) : demoGo(i);
 }
 
@@ -6506,7 +6506,7 @@ function viewLogin(app){
    <span class="eyebrow"><b></b>One QR sticker per battery</span>
    <h1>Every dead battery, <em>scanned three times</em></h1>
    <p class="land-what">LeadLoop tracks each dead e-rickshaw battery from the scrap vendor to a registered recycler. One QR sticker is scanned and weighed at three checkpoints, and every payment is recorded on the way.</p>
-   <div class="land-cta"><button class="btn hv" id="startTour">▶ See how the app works</button><span class="land-meta">One battery through every role · about 40 s · with voice · nothing saved</span></div>
+   <div class="land-cta"><button class="btn hv" id="startTour">▶ See how the app works</button><span class="land-meta">One battery through every role · about 30 s · with voice · nothing saved</span></div>
    <div class="land-more"><button class="land-link" id="startStory">Watch the one-minute story</button><button class="land-link" id="startTry">Try it yourself: open any role or screen</button><button class="land-link" id="startExplore">Why LeadLoop</button></div>
    </div>
    <div class="cl-game">${lgHTML()}</div>
@@ -6550,6 +6550,16 @@ function tryFacts(){
   return {fresh,picked,ready:here("Y-02"),ready1:here("Y-01"),truck,gateB,sets:[...S.settlements.values()],open:alertsList().filter(a=>!a.reviewed).length,
     done:all.filter(b=>b.status==="closed").sort((a,c)=>(c.closedAt||"").localeCompare(a.closedAt||""))[0],flagged:all.find(b=>b.flagged&&b.status!=="unused")};
 }
+/* "Try it" buttons on How it works: open the matching real screen directly (same actions as Try it yourself) */
+function tryRun(step){
+  const F=tryFacts();
+  if(step===1&&F.fresh[0]) return tryAs("V-101",()=>routeBattery(F.fresh[0],{quiet:true}));
+  if(step===2&&F.picked[0]) return tryAs("Y-02",()=>routeBattery(F.picked[0].id,{quiet:true}));
+  if(step===4) return tryAs("Y-02",()=>go("dispatch"));
+  if(step===5&&F.gateB) return tryAs(F.truck.recyclerId,()=>{ S.ref=F.truck.id; routeBattery(F.gateB.id,{quiet:true}); });
+  if(step===6&&F.sets.length){ const st=F.sets.slice().sort((a,c)=>(a.status==="repaid")-(c.status==="repaid")||c.createdAt.localeCompare(a.createdAt))[0]; return tryAs(st.recyclerId,()=>go("settlement",st.id)); }
+  go("try");
+}
 function viewTry(app){
   const F=tryFacts();
   const act=(id,label,sub,off)=>`<button class="try-act" data-try="${id}" ${off?"disabled":""}><b>${label}</b><small>${sub}</small></button>`;
@@ -6585,7 +6595,7 @@ function viewTry(app){
    <section class="try-card try-wide" aria-label="Open a battery"><header><span class="try-ic">${ICON.qr()}</span><div><h2>Open a battery's trail</h2><p>Read the custody record at any stage, as the control room</p></div></header>
     <div class="try-acts try-chips">${[["fresh",F.fresh[0],"fresh sticker"],["wip",(F.picked[0]||{}).id,"picked up"],["flag",(F.flagged||{}).id,"weight flag"],["done",(F.done||{}).id,"closed"]].filter(x=>x[1]).map(([k,id,t])=>`<button class="try-chip" data-open="${id}"><b>${id}</b><small>${t}</small></button>`).join("")}</div></section>
   </div>
-  <div class="try-foot"><button class="btn ghost" id="tryReset">Reset sample data</button><button class="link" id="tryGuided">Prefer to be led? Guided steps →</button><button class="link" id="tryTour">▶ Watch the 40-second tour</button></div>
+  <div class="try-foot"><button class="btn ghost" id="tryReset">Reset sample data</button><button class="link" id="tryTour">▶ Prefer to be shown? Watch the 30-second tour</button></div>
   ${foot()}`;
   const go2=(k)=>({
     pickup:()=>tryAs("V-101",()=>routeBattery(F.fresh[0],{quiet:true})), payouts:()=>tryAs("V-101",()=>go("payouts")), vhome:()=>tryAs("V-101",()=>go("home")),
@@ -6600,7 +6610,6 @@ function viewTry(app){
   app.querySelectorAll("[data-try]").forEach(b=>b.onclick=()=>{ const f=go2(b.dataset.try); if(f) f(); });
   app.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>tryAs("A-01",()=>{ S.id=b.dataset.open; go("timeline"); }));
   $("#back").onclick=()=>go(S.user?"login":"login");
-  $("#tryGuided").onclick=()=>{ demoStart(); demoGo(0); };
   $("#tryTour").onclick=tourStart;
   $("#tryReset").onclick=()=>{ modal(`<h2>Reset sample data?</h2><p>Every record in this browser goes back to the starting sample data. What you made here is deleted.</p><button class="btn" id="rsGo">Reset sample data</button><button class="btn ghost" id="rsNo">Cancel</button>`); $("#rsGo").onclick=resetLocalData; $("#rsNo").onclick=closeModal; };
 }
@@ -6745,7 +6754,7 @@ function viewHow(app){
   if($("#back")) $("#back").onclick=()=>go(homeOf());
   $("#howScan").onclick=()=>{ SD.i=0; SD.paused=false; go("scan"); };
   $("#howCheat").onclick=()=>go("cheat");
-  app.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>{ if(!S.demo.on) demoStart(); demoGo(+b.dataset.demo); });
+  app.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>tryRun(+b.dataset.demo));
 }
 
 /* ---------- what stops cheating: each attack, and the counter that catches it ---------- */
@@ -7333,7 +7342,7 @@ function viewFreshSticker(app,b){
    <div class="fresh-acts">
     <button class="btn" id="fsPick">Log its pickup as scrap vendor V-101</button>
     ${done?`<button class="btn sec" id="fsDone">See a finished trail: ${esc(done.id)}</button>`:""}
-    <button class="btn ghost" id="fsTour">▶ Watch one battery go end to end (40 s)</button>
+    <button class="btn ghost" id="fsTour">▶ Watch one battery go end to end (30 s)</button>
    </div></div>`;
   $("#back").onclick=()=>go(homeOf());
   $("#fsPick").onclick=()=>{ S.user=userById("V-101"); try{localStorage.setItem("ll_user","V-101");}catch(e){} routeBattery(b.id,{quiet:true}); };
@@ -7839,7 +7848,7 @@ function voiceUnlockOnTap(){
   const evs=["pointerup","touchend","keydown"];
   const go=()=>{ NV.armed=false; NV.locked=false; evs.forEach(e=>document.removeEventListener(e,go,true));
     if(TT.on&&TT.voice&&TT.vBlocked){ TT.vBlocked=false; setTimeout(()=>tourGo(TT.i),0); return; }
-    if(S.demo.on&&TT.voice){ S.demo._said=-1; setTimeout(()=>demoSay(),0); return; }
+    
     if(S.view==="scan"&&TT.voice){ SD.said=-1; setTimeout(()=>render(),0); } };
   evs.forEach(e=>document.addEventListener(e,go,true));
 }
@@ -7871,7 +7880,7 @@ function demoSay(){
    It runs on a throwaway copy of the records. The battery's pickup, weigh-in, truck, gate check and
    settlement exist only in memory for the length of the tour and are dropped when it ends, so the
    jury sees one consistent battery and the hands-on demo's records are never touched. */
-const TOUR_MS = 4300;
+const TOUR_MS = 3300;
 const SPEEDS=[1,1.5,2];
 const firstWhere = (m,f) => [...m.values()].sort((a,c)=>(a.id||"").localeCompare(c.id||"")).find(f);
 function tourShow(u,view,prep){
@@ -7934,12 +7943,12 @@ const TOUR = [
  {role:"Control room", cap:()=>"And it flags whatever needs action.",
   run:()=>{ tourStage(4); S.crTab="alerts"; tourShow("A-01","admin"); }},
  {cap:()=>"That's one battery, end to end. Try it yourself: open any role or screen.",
-  ms:60000, run:()=>{ tourRestore(); S.view="login"; S.user=null; render(); }, end:true}
+  ms:4200, run:()=>{ tourRestore(); S.view="login"; S.user=null; render(); }, end:true}
 ];
 const TT = {on:false,i:0,paused:false,timer:null,saved:null,speed:1,box:null,bid:null,tok:0,voice:true,vBlocked:false};
 try{ const v=parseFloat(localStorage.getItem("ll_speed")); if(SPEEDS.includes(v)) TT.speed=v; if(localStorage.getItem("ll_tour_voice")==="0") TT.voice=false; }catch(e){}
-const stepMs = st => (st.ms||Math.max(TOUR_MS, st.cap().length*40))/TT.speed;
-const tourEst = st => (!st.end && TT.voice && !TT.vBlocked && canSpeak() && pickVoice("en")) ? Math.round(speakable(st.cap()).length/(14*1.08)*1000+350) : stepMs(st);
+const stepMs = st => (st.ms||Math.max(TOUR_MS, st.cap().length*31))/TT.speed;
+const tourEst = st => (!st.end && TT.voice && !TT.vBlocked && canSpeak() && pickVoice("en")) ? Math.round(speakable(st.cap()).length/(14*1.2)*1000+250) : stepMs(st);
 const tourSpoken = t => t.replace(/\bLL-(\d)(\d)(\d)(\d)\b/g,"L L $1 $2 $3 $4");
 function tourHush(){ try{ if(canSpeak()) speechSynthesis.cancel(); }catch(e){} }
 function tourStart(){
@@ -7963,21 +7972,21 @@ function tourGo(i){
   if(st.focus) setTimeout(()=>{ const el=document.querySelector(st.focus); if(el) el.scrollIntoView({block:"center",behavior:"smooth"}); },400);
   renderTour(true);
   if(TT.paused) return;
-  const next=()=>{ if(tok!==TT.tok||TT.paused||!TT.on||st.end) return; tourGo(TT.i+1); };
+  const next=()=>{ if(tok!==TT.tok||TT.paused||!TT.on) return; tourGo(st.end?0:TT.i+1); };
   const base=stepMs(st);
   const voice = TT.voice && !TT.vBlocked && canSpeak() ? pickVoice("en") : null;
-  if(!voice){ if(!st.end) TT.timer=setTimeout(next, base); return; }
+  if(!voice){ TT.timer=setTimeout(next, base); return; }
   const said=speakable(st.cap()), parts=storySentences(said);
   let began=false, done=false;
-  const fin=()=>{ if(done||tok!==TT.tok) return; done=true; clearTimeout(TT.timer); TT.timer=setTimeout(next, 350); };
-  parts.forEach((t,k)=>{ const u=new SpeechSynthesisUtterance(t); u.voice=voice; u.lang=voice.lang||"en-IN"; u.rate=1.08; u.pitch=1;
+  const fin=()=>{ if(done||tok!==TT.tok) return; done=true; clearTimeout(TT.timer); TT.timer=setTimeout(next, 220); };
+  parts.forEach((t,k)=>{ const u=new SpeechSynthesisUtterance(t); u.voice=voice; u.lang=voice.lang||"en-IN"; u.rate=1.2; u.pitch=1;
     if(k===0) u.onstart=()=>{ began=true; };
     if(k===parts.length-1) u.onend=fin;
     u.onerror=()=>{ if(began) fin(); };
     speechSynthesis.speak(u); });
   /* a page opened from a QR code has had no tap yet, and browsers refuse speech until one:
      carry on with captions and offer the voice in the bar */
-  setTimeout(()=>{ if(!began&&!done&&tok===TT.tok){ done=true; tourHush(); TT.vBlocked=true; voiceUnlockOnTap(); renderTour(true); if(!st.end) TT.timer=setTimeout(next, Math.max(800, base-1500)); } },1500);
+  setTimeout(()=>{ if(!began&&!done&&tok===TT.tok){ done=true; tourHush(); TT.vBlocked=true; voiceUnlockOnTap(); renderTour(true); TT.timer=setTimeout(next, Math.max(800, base-1500)); } },1500);
   TT.timer=setTimeout(fin, Math.max(base, said.length*95+parts.length*400));
 }
 function renderTour(force){
@@ -7988,7 +7997,7 @@ function renderTour(force){
   const st=TOUR[TT.i], ms=tourEst(st);
   const vLabel = !canSpeak() ? "" : TT.vBlocked&&TT.voice ? "🔈 Tap anywhere for voice" : TT.voice ? "🔊 Voice on" : "🔇 Voice off";
   el.innerHTML=`<div class="demobar tourbar" role="region" aria-label="App tour"><button class="x" id="tX">Exit tour ✕</button><div class="in">
-    <div class="prog" aria-hidden="true">${TOUR.map((_,k)=>`<i class="${k<TT.i?"d":""}">${k===TT.i&&!TT.paused&&!st.end?`<b style="animation-duration:${ms}ms"></b>`:k===TT.i?`<b style="width:100%;animation:none"></b>`:""}</i>`).join("")}</div>
+    <div class="prog" aria-hidden="true">${TOUR.map((_,k)=>`<i class="${k<TT.i?"d":""}">${k===TT.i&&!TT.paused?`<b style="animation-duration:${ms}ms"></b>`:k===TT.i?`<b style="width:100%;animation:none"></b>`:""}</i>`).join("")}</div>
     <div class="stepn">One battery, every role · ${st.role?esc(st.role)+" · ":""}${TT.i+1} of ${TOUR.length} · tour data, nothing is saved ${vLabel?`<button class="spd" id="tVoice" aria-pressed="${TT.voice&&!TT.vBlocked}">${vLabel}</button>`:""}<button class="spd" id="tSpd" title="Change speed">${TT.speed}×</button></div>
     <div class="txt" aria-live="polite">${esc(st.cap())}</div>
     <div class="ctl">${st.end?`<button class="go" id="tHands">Try it yourself</button><button class="nv" id="tAgain" aria-label="Play again" title="Play again">↺</button>`:
@@ -8003,10 +8012,18 @@ function renderTour(force){
   $("#tPause").onclick=()=>{ TT.paused=!TT.paused; if(TT.paused){ clearTimeout(TT.timer); TT.tok++; tourHush(); renderTour(true); } else tourGo(TT.i); };
 }
 /* while the tour plays, the screens are for looking: block taps so nothing gets saved */
+/* Pressing anything in the header (the logo, How it works, Demo, the role button) ends the tour or the
+   guided steps first, so their bar goes away and the press then does what it says. Pressing inside the
+   tour's own screens does nothing (and says so), so a tour can never save a record. */
 document.addEventListener("click",e=>{
-  if(!TT.on) return;
-  if(e.target.closest("#tourRoot")) return;
-  if(e.target.closest("#app,#hdActions,#modalRoot")){ e.preventDefault(); e.stopPropagation(); toast("The tour is playing. Exit it to use the app."); }
+  const t=e.target; if(!t||!t.closest) return;
+  if(t.closest("#tourRoot")||t.closest("#demoRoot")) return;
+  if(t.closest("#logoBtn,#hdActions")){
+    if(TT.on){ tourStop(); return; }
+    if(S.demo.on&&t.closest("#logoBtn,#hHow,#hDemo")){ demoOff(); }
+    return;
+  }
+  if(TT.on&&t.closest("#app,#modalRoot")){ e.preventDefault(); e.stopPropagation(); toast("The tour is playing. Press Exit tour, or use the menu above, to stop it."); }
 },true);
 function openDemoChooser(){
   modal(`<h2>See LeadLoop work</h2>
