@@ -118,20 +118,14 @@ sticker sheet so printed codes open there.
 
 ## The QR sticker sheet
 
-The control room's **QR stickers** tab renders all 32 codes in the browser, each
-holding a web address plus the battery ID. Fresh stickers start a pickup; used
-ones open their custody trail.
-
-**Where the codes point.** The sheet has one field for the address phones should
-open. It defaults to the address the page was opened from; for an offline pitch,
-type the laptop's LAN address (`http://192.168.1.24:8000/`) so stickers work on
-phones with no internet. The choice is remembered in `localStorage`
-(`ll_qr_base`). A warning appears when the address is blank, a `file://` path or
-`localhost`, because phones cannot open those.
-
-**Printing.** *Print sticker sheet* prints A4 pages, three stickers across with
-cut lines, a header naming the address the codes open, and black-on-white QR
-codes. Stick one on each battery before the pickup.
+Control room → *QR stickers* shows the **jury set**: 16 stickers that each open
+something useful, with the role to choose printed on each (6 pickup, 4 yard, 2
+gate check, 4 finished trails). *Print sticker sheet* prints them on one A4 page
+(print at 100%, not "fit to page"). The other 16 stickers, and the four that are
+at a yard but not on a truck (LL-0009, 0011, 0013, 0014), are folded under *All
+32 demo stickers* and are not printed. Each code holds `<address>#LL-00NN`; leave
+the address blank to use the one the page was opened from, or set a LAN address
+for a no-internet pitch.
 
 ## Rules the demo follows (from the Grand Finale deck)
 

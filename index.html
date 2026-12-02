@@ -3078,7 +3078,7 @@ tfoot td{background:var(--paper-2)}
   h1{font-size:16pt;margin:0 0 2mm}
   .qr-print-head{display:block;font-size:9pt;color:#444;border-bottom:1px solid #bbb;padding-bottom:2mm;margin-bottom:4mm}
   .qr-print-head b{color:#111}
-  h2{font-size:11pt;margin:5mm 0 2mm;break-after:avoid;page-break-after:avoid}
+  h2{font-size:11pt;margin:3mm 0 2mm;break-after:avoid;page-break-after:avoid}
   .qrgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #bbb;border-left:1px solid #bbb}
   .qrc{break-inside:avoid;page-break-inside:avoid;border:0;border-right:1px solid #bbb;border-bottom:1px solid #bbb;border-radius:0;background:#fff;padding:5mm 3mm;text-align:center}
   .qrc.fresh{border:0;border-right:1px solid #bbb;border-bottom:1px solid #bbb}
@@ -3086,6 +3086,11 @@ tfoot td{background:var(--paper-2)}
   .qrc .sticker{margin:3mm 0 1mm;font-size:12pt;padding:1mm 2.5mm;border-radius:2mm;background:#e9f36a;color:#111;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .qrc .sticker svg{display:inline-block;width:4.5mm;height:4.5mm;margin:0 1.5mm 0 0;vertical-align:-1mm}
   .qrc .st{font-size:9pt;gap:4px}
+  .jury-grid{grid-template-columns:repeat(4,1fr)!important}
+  .jury-grid .qrc{padding:1.8mm 2mm!important}.jury-grid .qrc .sticker{margin:1.5mm 0 .5mm!important}.jury-grid .qrc .st{display:none}.jury-grid{grid-auto-rows:min-content;align-items:start;margin-top:0!important}.jury-grid .qrc>svg{width:25mm!important;height:25mm!important;max-width:25mm!important}
+  .jtag{display:block;width:max-content;margin:0 auto 1.5mm;padding:.2mm 2.5mm;border-radius:1mm;background:#0F3D2A!important;color:#fff!important;font-size:7.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .jrole{margin-top:.8mm;font-size:8.5pt}.jwhat{font-size:7pt;color:#444}
+  .qr-more{display:none!important}
   .atk,.sheet,.tablewrap,.alert,.tile{break-inside:avoid;page-break-inside:avoid}
   a[href]:after{content:""}
 }
@@ -3381,6 +3386,13 @@ body.wide #app:has(.xs-head){max-width:1120px}
 .try-chip:hover{border-color:var(--forest)}
 .try-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:20px}
 .try-foot .btn{width:auto;margin:0}
+/* QR sticker page: the jury set */
+.jury-grid{margin-top:6px}
+.qrc.jury{padding-top:8px}.qrc.jf{border:2px dashed var(--leaf)}
+.jtag{display:block;width:max-content;margin:0 auto 6px;padding:1px 9px;border-radius:3px;background:var(--forest);color:#fff;font:700 10.5px var(--sans);letter-spacing:.12em}
+.jrole{margin-top:6px;font-weight:700;font-size:13.5px}
+.jwhat{font-size:12.5px;color:var(--muted)}
+.qr-more{margin-top:24px}.qr-more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 /* ---- logo ---- */
 .logo{gap:9px}
 .logo .logo-mark{width:30px;height:30px;flex:none}
@@ -7806,12 +7818,18 @@ function viewQRSheet(app){
   const all=[...S.batteries.values()].sort((a,c)=>a.id.localeCompare(c.id));
   const fresh=all.filter(b=>b.status==="unused"), used=all.filter(b=>b.status!=="unused");
   const card=b=>`<div class="qrc ${b.status==="unused"?"fresh":""}">${svgQR(qrHref(b.id))}<div>${sticker(b.id,1)}</div><div>${statusMark(b.status)}</div></div>`;
+  /* the jury set: only stickers that open something useful, each with the role to choose. Same 16 as the printed sheet. */
+  const JURY=[[21,"PICKUP","Scrap vendor","Fresh sticker: pickup form"],[22,"PICKUP","Scrap vendor","Fresh sticker: pickup form"],[23,"PICKUP","Scrap vendor","Fresh sticker: pickup form"],[24,"PICKUP","Scrap vendor","Fresh sticker: pickup form"],[25,"PICKUP","Scrap vendor","Fresh sticker: pickup form"],[26,"PICKUP","Scrap vendor","Fresh sticker: pickup form"],
+   [15,"YARD","LeadLoop yard","Picked up: weigh-in form"],[16,"YARD","LeadLoop yard","Picked up: weigh-in form"],[17,"YARD","LeadLoop yard","Picked up: weigh-in form"],[18,"YARD","LeadLoop yard","Picked up: weigh-in form"],
+   [10,"GATE","Recycler","On a truck: gate check"],[12,"GATE","Recycler","Gate check, −12% yard flag"],
+   [1,"TRAIL","Any role","Closed: full custody trail"],[3,"TRAIL","Any role","Closed: full custody trail"],[7,"TRAIL","Any role","Closed: gate flag + deduction"],[8,"TRAIL","Any role","Closed: full custody trail"]];
+  const jcard=([n,tag,role,what])=>{ const id="LL-"+String(n).padStart(4,"0"); return `<div class="qrc jury ${tag==="PICKUP"?"jf":""}"><span class="jtag">${tag}</span>${svgQR(qrHref(id))}<div>${sticker(id,1)}</div><div class="jrole">Choose: ${role}</div><div class="jwhat">${what}</div></div>`; };
   const base=qrBase(), warn=qrBaseWarn(),
     fallback = STANDALONE ? `Leave it blank to use the address this page was opened from (${esc(APP_URL)}).`
       : "This copy has no web address of its own, so until you set one the codes point at the published copy.";
   app.innerHTML=`${backBtn()}<h1 style="margin-top:4px">QR stickers</h1>
   <p class="sub">Each code holds a web address plus the battery ID, so a phone's camera app opens that battery directly. The app reads the same codes with Scan battery QR.</p>
-  <div class="qr-print-head"><b>LeadLoop sticker set</b> · codes open <b>${esc(base||"no address set")}</b> · ${all.length} codes · printed ${esc(fmtD(new Date().toISOString()))}</div>
+  <div class="qr-print-head"><b>LeadLoop sticker set</b> · codes open <b>${esc(base||"no address set")}</b> · ${JURY.length} codes · printed ${esc(fmtD(new Date().toISOString()))}</div>
   <div class="qr-ctl no-print"><h2>Where should the stickers point?</h2>
    <label for="qrBase">Web address phones will open</label>
    <div class="row"><input class="t" id="qrBase" value="${esc(S.qrBase||"")}" placeholder="http://192.168.1.24:8000/" inputmode="url" autocomplete="off" spellcheck="false">
@@ -7819,9 +7837,14 @@ function viewQRSheet(app){
     <button class="btn small" id="qrPrint" style="margin:0">Print sticker sheet</button></div>
    <p class="hint">For a pitch with no internet, run this file from this computer: <code>python -m http.server 8000</code> in the project folder. Then put the address <code>ipconfig</code> shows for this computer here, like <code>http://192.168.1.24:8000/</code>. Phones on the same Wi-Fi open the stickers with no internet at all. ${fallback}</p>
    ${warn?`<div class="banner warn" style="margin:10px 0 0">${esc(warn)}</div>`:""}
-   <p class="hint">Printing gives A4 sheets, three stickers across with cut lines. Stick one on each battery before the pickup.</p></div>
-  <h2>Fresh stickers (${fresh.length}): use for a live pickup</h2><div class="qrgrid">${fresh.map(card).join("")||'<p class="muted">All used.</p>'}</div>
-  <h2>Stickers already on batteries</h2><div class="qrgrid">${used.map(card).join("")}</div>`;
+   <p class="hint">Printing gives one A4 page of the 16 stickers below, with cut lines. Print at 100% (not "fit to page") so each code stays about 3 cm wide.</p></div>
+  <h2>Jury set: 16 stickers that each open something useful</h2>
+  <p class="sub" style="margin:-4px 0 10px">Scan with a phone camera, then choose the role shown on the sticker. <b>PICKUP → YARD → GATE</b> are the three scans in order; <b>TRAIL</b> opens a finished battery. Dashed border = fresh sticker.</p>
+  <div class="qrgrid jury-grid">${JURY.map(jcard).join("")}</div>
+  <details class="no-print qr-more"><summary>All 32 demo stickers (not needed for the jury)</summary>
+   <p class="small muted">Stickers 9, 11, 13 and 14 are at a yard but not on a truck, so a recycler scanning them only sees a note. The rest are spare fresh or already-used stickers.</p>
+   <h2>Fresh stickers (${fresh.length})</h2><div class="qrgrid">${fresh.map(card).join("")||'<p class="muted">All used.</p>'}</div>
+   <h2>Stickers already on batteries</h2><div class="qrgrid">${used.map(card).join("")}</div></details>`;
   $("#back").onclick=()=>{ S.crTab="alerts"; go(homeOf()); };
   const doPrint=()=>{ try{ window.print(); }catch(e){ toast("Printing isn't available in this view"); } };
   $("#qrBase").onchange=e=>{ setQrBase(e.target.value); render(); };
